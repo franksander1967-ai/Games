@@ -3,41 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Deine Arcade im Browser. Entdecke alle Spiele im Game Center und spiele direkt los.">
-<meta name="color-scheme" content="dark">
-<title>Game Center — Play something great.</title>
+<meta name="description" content="Eine Sammlung von Browserspielen. Antippen und direkt spielen, ohne Installation.">
+<meta name="color-scheme" content="light dark">
+<title>Game Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
 <style>
-:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#eef3fc;background:#0a0d14;font-synthesis:none}*{box-sizing:border-box}body{margin:0}a{color:inherit}header,main,footer{max-width:1240px;margin:auto;padding:0 32px}header{height:100px;display:flex;align-items:center;justify-content:space-between}.brand{text-decoration:none;font-weight:850;letter-spacing:-1px;font-size:23px}.brand b{color:#b5f56a}.repo{font-size:13px;color:#a4afc3;text-decoration:none}.repo:hover{color:#b5f56a}.hero{padding:65px 0 58px;border-bottom:1px solid #242b38;position:relative;background:radial-gradient(ellipse at 90% 20%,#22392366,transparent 55%)}.eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;color:#b5f56a}.hero h1{font-size:clamp(45px,7vw,86px);line-height:1.02;letter-spacing:-4px;margin:23px 0}.hero h1 span{color:#b5f56a}.hero p{color:#9ca9bf;line-height:1.8;max-width:540px}.hero-link{display:inline-block;margin-top:17px;background:#b5f56a;color:#14200c;border-radius:9px;padding:14px 22px;text-decoration:none;font-weight:750;font-size:14px}.collection{padding:40px 0 70px;scroll-margin-top:20px}.toolbar{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}h2{font-size:25px;letter-spacing:-.8px;margin:0 0 8px}.count{color:#8f9bb0;font-size:13px;margin:0}.search{display:block;width:min(100%,340px);font-size:12px;color:#a4afc3}.search input{margin-top:8px;width:100%;background:#141a26;border:1px solid #30394b;border-radius:9px;padding:13px 15px;color:#fff;font:inherit;font-size:14px}input:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #b5f56a;outline-offset:4px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.game{min-width:0;background:#121824;border:1px solid #273043;border-radius:15px;overflow:hidden;text-decoration:none;transition:transform .18s,border-color .18s}.game:hover{transform:translateY(-5px);border-color:#b5f56a}.art{height:150px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 20%,hsl(var(--hue) 65% 30%),transparent 65%),#111a29}.art:before,.art:after{content:"";position:absolute;width:155px;height:155px;border:1px solid hsl(var(--hue) 75% 65% / .3);transform:rotate(35deg);border-radius:30px}.art:after{width:220px;height:220px;transform:rotate(55deg)}.art>span{font-size:46px;font-weight:900;letter-spacing:-3px;color:hsl(var(--hue) 80% 80%);z-index:1;text-shadow:0 3px 30px #000}.game-info{display:block;padding:21px}.game small{color:#8b9ab2;font-size:9px;letter-spacing:1.4px}.game h3{font-size:20px;letter-spacing:-.4px;margin:9px 0 24px;overflow-wrap:anywhere}.play{font-size:12px;color:#c6d2e7;display:flex;justify-content:space-between}.play>span{color:#b5f56a;font-size:19px}.empty{padding:50px 0;color:#abb7c9}footer{border-top:1px solid #242b38;padding-top:25px;padding-bottom:35px;color:#7f8da5;font-size:12px;display:flex;justify-content:space-between;gap:20px}[hidden]{display:none!important}@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:35px}.hero h1{letter-spacing:-2px}}@media(max-width:560px){header,main,footer{padding-left:20px;padding-right:20px}header{height:80px}.repo{font-size:11px}.brand{font-size:20px}.toolbar{align-items:stretch;flex-direction:column}.search{width:100%}.grid{grid-template-columns:1fr}.hero{padding-bottom:35px}.art{height:155px}footer{flex-direction:column}}@media(prefers-reduced-motion:reduce){.game{transition:none}.game:hover{transform:none}}
+:root{
+  --case:#d3d6cf;--case-raised:#e2e4de;--case-sunk:#c4c8c0;--edge:#b3b8ae;
+  --ink:#1c1f22;--ink-soft:#474c47;--bezel:#26292e;--signal:#a3245a;--led:#ff5fa2;
+  --emboss:0 1px 0 rgb(255 255 255 / .7);
+  --font:Archivo,ui-sans-serif,system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --case:#26292d;--case-raised:#30343a;--case-sunk:#1d1f23;--edge:#3b4047;
+  --ink:#eceee9;--ink-soft:#acb1aa;--bezel:#0e1013;--signal:#ff7ab0;
+  --emboss:0 -1px 0 rgb(0 0 0 / .6);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --case:#26292d;--case-raised:#30343a;--case-sunk:#1d1f23;--edge:#3b4047;
+  --ink:#eceee9;--ink-soft:#acb1aa;--bezel:#0e1013;--signal:#ff7ab0;
+  --emboss:0 -1px 0 rgb(0 0 0 / .6);color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--case)}
+body{margin:0;background:var(--case);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5;font-synthesis:none;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:4px}
+
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:32px 56px;align-items:end;padding:clamp(40px,8vw,96px) 0 clamp(36px,5vw,56px)}
+h1{margin:0 0 20px;font-size:clamp(52px,13vw,112px);line-height:.9;font-weight:850;font-stretch:125%;letter-spacing:-.025em;text-shadow:var(--emboss)}
+.intro p{margin:0;max-width:34em;color:var(--ink-soft);font-size:clamp(17px,1.6vw,19px)}
+
+.search label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.search input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--case-sunk);border:1px solid var(--edge);border-radius:10px;padding:13px 15px;box-shadow:inset 0 2px 3px rgb(0 0 0 / .12)}
+.search input::placeholder{color:var(--ink-soft);opacity:.85}
+.search input:focus-visible{outline-offset:2px}
+.status{margin:8px 0 0;font-size:14px;color:var(--ink-soft);min-height:1.5em}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:52px 32px;padding-bottom:clamp(56px,8vw,96px)}
+.game{display:block;text-decoration:none;border-radius:16px}
+.game:focus-visible{outline-offset:8px}
+.bezel{display:block;position:relative;background:var(--bezel);border-radius:14px;padding:10px 10px 24px;box-shadow:inset 0 1px 0 rgb(255 255 255 / .07),0 1px 0 rgb(255 255 255 / .35),0 10px 24px -14px rgb(0 0 0 / .55)}
+.screen{display:block;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#000}
+.screen img{display:block;width:100%;height:100%;object-fit:cover}
+.screen.blank{display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,hsl(var(--hue) 60% 32%),hsl(var(--hue) 40% 10%) 70%)}
+@media (hover:hover){.screen img,.screen.blank{filter:brightness(.76) saturate(.82);transition:filter .22s ease-out}}
+.screen.blank span{font-size:64px;font-weight:900;font-stretch:125%;color:hsl(var(--hue) 80% 82%)}
+.led{position:absolute;right:16px;bottom:9px;width:7px;height:7px;border-radius:50%;background:#3b3f45;transition:background-color .22s,box-shadow .22s}
+.game:hover .screen img,.game:focus-visible .screen img,.game:hover .screen.blank,.game:focus-visible .screen.blank{filter:none}
+.game:hover .led,.game:focus-visible .led{background:var(--led);box-shadow:0 0 6px 1px var(--led)}
+.game h3{margin:18px 0 6px;font-size:22px;line-height:1.15;font-weight:700;font-stretch:112%;letter-spacing:-.01em;overflow-wrap:anywhere}
+.game p{margin:0;color:var(--ink-soft);font-size:16px;line-height:1.5}
+.game:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+
+.empty{padding:8px 0 96px;max-width:34em}
+.empty p{margin:0 0 16px;font-size:19px}
+.empty button{font:inherit;font-weight:600;font-size:16px;color:var(--ink);background:var(--case-raised);border:1px solid var(--edge);border-radius:10px;padding:11px 18px;cursor:pointer;box-shadow:0 1px 0 rgb(255 255 255 / .35)}
+.empty button:active{background:var(--case-sunk)}
+
+footer{border-top:1px solid var(--edge)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:24px;padding-bottom:32px;font-size:15px;color:var(--ink-soft)}
+footer a{color:var(--ink);text-underline-offset:3px}
+[hidden]{display:none!important}
+
+@media (max-width:720px){
+  .intro{grid-template-columns:1fr;gap:28px}
+  .grid{gap:40px}
+}
+@media (prefers-reduced-motion:reduce){.screen img,.screen.blank,.led{transition:none}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="./"> <b>✳</b> GAME CENTER</a><a class="repo" href="https://github.com/franksander1967-ai/Games">Auf GitHub ↗</a></header>
-<main>
-<section class="hero" aria-labelledby="headline"><div class="eyebrow">DEINE PERSÖNLICHE ARCADE</div><h1 id="headline">Kleine Pause.<br><span>Großes Spiel.</span></h1><p>Neue Welten, schnelle Runden und die nächste Herausforderung. Entdecke die Sammlung und spiele direkt im Browser.</p><a class="hero-link" href="#spiele">Spiele entdecken ↓</a></section>
-<section id="spiele" class="collection" aria-labelledby="collection-title"><div class="toolbar"><div><h2 id="collection-title">Wähle dein nächstes Abenteuer.</h2><p class="count" id="count" role="status" aria-live="polite">Alle Spiele der Sammlung</p></div><label class="search" for="search">FINDE DEIN SPIEL<input id="search" type="search" placeholder="Spiele durchsuchen …" autocomplete="off"></label></div>
+<main class="wrap">
+<section class="intro" aria-labelledby="title">
+<div>
+<h1 id="title">Game Center</h1>
+<p><span id="total">Alle</span> Spiele, die direkt im Browser laufen. Keine Installation, kein Konto: Spiel antippen und loslegen.</p>
+</div>
+<div class="search">
+<label for="search">Spiel suchen</label>
+<input id="search" type="search" placeholder="z. B. Schiff oder Höhle" autocomplete="off" spellcheck="false">
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</div>
+</section>
+
+<section aria-label="Spiele">
 <div class="grid" id="games">
 <!-- GAMES:START -->
-<a class="game" style="--hue:165" href="Biathlon.html"><span class="art" aria-hidden="true"><span>BI</span></span><span class="game-info"><small>BROWSER GAME · 01</small><h3>Biathlon</h3><span class="play">Jetzt spielen <span aria-hidden="true">↗</span></span></span></a>
-<a class="game" style="--hue:212" href="Bollwerk%20%E2%80%93%20Festungsflug.html"><span class="art" aria-hidden="true"><span>BO</span></span><span class="game-info"><small>BROWSER GAME · 02</small><h3>Bollwerk – Festungsflug</h3><span class="play">Jetzt spielen <span aria-hidden="true">↗</span></span></span></a>
-<a class="game" style="--hue:259" href="bouldercrash.html"><span class="art" aria-hidden="true"><span>BO</span></span><span class="game-info"><small>BROWSER GAME · 03</small><h3>bouldercrash</h3><span class="play">Jetzt spielen <span aria-hidden="true">↗</span></span></span></a>
-<a class="game" style="--hue:306" href="Breitseite.html"><span class="art" aria-hidden="true"><span>BR</span></span><span class="game-info"><small>BROWSER GAME · 04</small><h3>Breitseite</h3><span class="play">Jetzt spielen <span aria-hidden="true">↗</span></span></span></a>
-<a class="game" style="--hue:353" href="Echolot.html"><span class="art" aria-hidden="true"><span>EC</span></span><span class="game-info"><small>BROWSER GAME · 05</small><h3>Echolot</h3><span class="play">Jetzt spielen <span aria-hidden="true">↗</span></span></span></a>
-<a class="game" style="--hue:40" href="Klippensprung.html"><span class="art" aria-hidden="true"><span>KL</span></span><span class="game-info"><small>BROWSER GAME · 06</small><h3>Klippensprung</h3><span class="play">Jetzt spielen <span aria-hidden="true">↗</span></span></span></a>
-<a class="game" style="--hue:87" href="monkey-jr.html"><span class="art" aria-hidden="true"><span>MO</span></span><span class="game-info"><small>BROWSER GAME · 07</small><h3>monkey-jr</h3><span class="play">Jetzt spielen <span aria-hidden="true">↗</span></span></span></a>
-<a class="game" style="--hue:134" href="Mo%CC%88rser.html"><span class="art" aria-hidden="true"><span>MÖ</span></span><span class="game-info"><small>BROWSER GAME · 08</small><h3>Mörser</h3><span class="play">Jetzt spielen <span aria-hidden="true">↗</span></span></span></a>
-<a class="game" style="--hue:181" href="Neonrausch.html"><span class="art" aria-hidden="true"><span>NE</span></span><span class="game-info"><small>BROWSER GAME · 09</small><h3>Neonrausch</h3><span class="play">Jetzt spielen <span aria-hidden="true">↗</span></span></span></a>
-<a class="game" style="--hue:228" href="Platinum%20Space.html"><span class="art" aria-hidden="true"><span>PL</span></span><span class="game-info"><small>BROWSER GAME · 10</small><h3>Platinum Space</h3><span class="play">Jetzt spielen <span aria-hidden="true">↗</span></span></span></a>
-<a class="game" style="--hue:275" href="Schwarmjagd.html"><span class="art" aria-hidden="true"><span>SC</span></span><span class="game-info"><small>BROWSER GAME · 11</small><h3>Schwarmjagd</h3><span class="play">Jetzt spielen <span aria-hidden="true">↗</span></span></span></a>
-<a class="game" style="--hue:322" href="Space%20Hunter.html"><span class="art" aria-hidden="true"><span>SP</span></span><span class="game-info"><small>BROWSER GAME · 12</small><h3>Space Hunter</h3><span class="play">Jetzt spielen <span aria-hidden="true">↗</span></span></span></a>
-<a class="game" style="--hue:9" href="Spacefighter.html"><span class="art" aria-hidden="true"><span>SP</span></span><span class="game-info"><small>BROWSER GAME · 13</small><h3>Spacefighter</h3><span class="play">Jetzt spielen <span aria-hidden="true">↗</span></span></span></a>
-<a class="game" style="--hue:56" href="Tiefflug.html"><span class="art" aria-hidden="true"><span>TI</span></span><span class="game-info"><small>BROWSER GAME · 14</small><h3>Tiefflug</h3><span class="play">Jetzt spielen <span aria-hidden="true">↗</span></span></span></a>
+<a class="game" href="Biathlon.html"><span class="bezel" aria-hidden="true"><span class="screen"><img src="vorschau/Biathlon.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="led"></span></span><h3>Biathlon</h3><p>Drei Runden Langlauf, zweimal an den Schießstand. Hoher Puls lässt das Zielkreuz zittern, jeder Fehlschuss kostet eine Strafrunde.</p></a>
+<a class="game" href="Bollwerk%20%E2%80%93%20Festungsflug.html"><span class="bezel" aria-hidden="true"><span class="screen"><img src="vorschau/Bollwerk%20%E2%80%93%20Festungsflug.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="led"></span></span><h3>Bollwerk – Festungsflug</h3><p>Ein Festungsflug aus dem Cockpit. Fädle dich durch die Lücken in den Mauern und zerstör am Ende den Wächter.</p></a>
+<a class="game" href="bouldercrash.html"><span class="bezel" aria-hidden="true"><span class="screen"><img src="vorschau/bouldercrash.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="led"></span></span><h3>Bouldercrash</h3><p>Grab dich durch den Stollen, sammle genug Kristalle und erreiche den Ausgang, bevor die Zeit abläuft.</p></a>
+<a class="game" href="Breitseite.html"><span class="bezel" aria-hidden="true"><span class="screen"><img src="vorschau/Breitseite.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="led"></span></span><h3>Breitseite</h3><p>Kapere Handelsschiffe, versenke Kriegsschiffe und bau dein Schiff in der Werft aus. Die Kanonen feuern von selbst.</p></a>
+<a class="game" href="Echolot.html"><span class="bezel" aria-hidden="true"><span class="screen"><img src="vorschau/Echolot.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="led"></span></span><h3>Echolot</h3><p>Unter dir liegt eine Höhle, die nur dein Sonar kurz sichtbar macht. Und du bist hier unten nicht allein.</p></a>
+<a class="game" href="Klippensprung.html"><span class="bezel" aria-hidden="true"><span class="screen"><img src="vorschau/Klippensprung.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="led"></span></span><h3>Klippensprung</h3><p>Drei Sprünge in die Bucht. Kraft dosieren, im Flug die Arme schließen und nicht ins Wellental tauchen.</p></a>
+<a class="game" href="monkey-jr.html"><span class="bezel" aria-hidden="true"><span class="screen"><img src="vorschau/monkey-jr.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="led"></span></span><h3>Monkey jr.</h3><p>Kletter an den Lianen bis zur Glocke hoch. Lass Früchte auf Käfer und Krähen fallen.</p></a>
+<a class="game" href="Mo%CC%88rser.html"><span class="bezel" aria-hidden="true"><span class="screen"><img src="vorschau/M%C3%B6rser.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="led"></span></span><h3>Mörser</h3><p>Der Spotter meldet, wo deine Granate lag. Korrigier Entfernung und Richtung, bis das Ziel fällt. Allein oder gegen den Computer.</p></a>
+<a class="game" href="Neonrausch.html"><span class="bezel" aria-hidden="true"><span class="screen"><img src="vorschau/Neonrausch.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="led"></span></span><h3>Neonrausch</h3><p>Nachtfahrt im Takt: Sammle die Lichtringe genau auf dem Beat und weich dem Verkehr aus.</p></a>
+<a class="game" href="Platinum%20Space.html"><span class="bezel" aria-hidden="true"><span class="screen"><img src="vorschau/Platinum%20Space.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="led"></span></span><h3>Platinum Space</h3><p>Fremde Schiffe dringen durch den Lichtschacht vor. Flieg ihnen Welle für Welle entgegen, auf Wunsch mit eigener Musik.</p></a>
+<a class="game" href="Schwarmjagd.html"><span class="bezel" aria-hidden="true"><span class="screen"><img src="vorschau/Schwarmjagd.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="led"></span></span><h3>Schwarmjagd</h3><p>Käfer, Falter und Wespen greifen in Formation an. Hol dir deinen gefangenen Jäger zurück für doppeltes Feuer.</p></a>
+<a class="game" href="Space%20Hunter.html"><span class="bezel" aria-hidden="true"><span class="screen"><img src="vorschau/Space%20Hunter.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="led"></span></span><h3>Space Hunter</h3><p>Arcade-Shooter durch enge Gänge. Schieß nach vorn, oben und unten und sammle Energiekapseln. Wände sind tödlich.</p></a>
+<a class="game" href="Spacefighter.html"><span class="bezel" aria-hidden="true"><span class="screen"><img src="vorschau/Spacefighter.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="led"></span></span><h3>Spacefighter</h3><p>Vektorgrafik-Kampf im All bis zum Graben des Zerstörers. Zielen mit Maus oder Finger.</p></a>
+<a class="game" href="Tiefflug.html"><span class="bezel" aria-hidden="true"><span class="screen"><img src="vorschau/Tiefflug.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="led"></span></span><h3>Tiefflug</h3><p>Durch Gebirge, Meteorhagel und Höhlenstädte bis zur feindlichen Basis. Schieß Treibstofftanks ab, sonst geht dir der Sprit aus.</p></a>
 <!-- GAMES:END -->
-</div><p id="empty" class="empty" hidden>Kein Spiel gefunden. Versuche einen anderen Suchbegriff.</p>
-<noscript><p>Alle Spiele sind direkt über die Kacheln erreichbar. Für die Suche bitte JavaScript aktivieren.</p></noscript>
-</section></main><footer><span>GAME CENTER / MADE FOR PLAY</span><span>Ein Klick. Ein neues Abenteuer.</span></footer>
+</div>
+<div class="empty" id="empty" hidden>
+<p id="empty-text" role="status">Kein Spiel passt zu deiner Suche.</p>
+<button type="button" id="clear">Suche leeren</button>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><span>Alle Spiele laufen im Browser, auf dem Handy wie am Rechner.</span><a href="https://github.com/franksander1967-ai/Games">Quellcode auf GitHub</a></div></footer>
 <script>
-const search=document.querySelector('#search'),cards=[...document.querySelectorAll('.game')];
-const normalize=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('de');
-function filter(){const query=normalize(search.value.trim());let visible=0;for(const card of cards){card.hidden=!normalize(card.querySelector('h3').textContent).includes(query);if(!card.hidden)visible++;}document.querySelector('#count').textContent=visible+' von '+cards.length+' Spielen';document.querySelector('#empty').hidden=visible!==0;}
-search.addEventListener('input',filter);filter();
-</script></body></html>
+const search=document.getElementById('search'),cards=[...document.querySelectorAll('.game')],statusEl=document.getElementById('status'),empty=document.getElementById('empty');
+const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLocaleLowerCase('de');
+const index=cards.map(c=>norm(c.textContent));
+document.getElementById('total').textContent=cards.length;
+function filter(){
+  const q=norm(search.value.trim());let n=0;
+  cards.forEach((c,i)=>{c.hidden=!index[i].includes(q);if(!c.hidden)n++});
+  statusEl.textContent=q&&n?(n===1?'1 Spiel gefunden':n+' Spiele gefunden'):'';
+  empty.hidden=n!==0;
+  if(!n)document.getElementById('empty-text').textContent='Kein Spiel passt zu „'+search.value.trim()+'“. Versuch ein anderes Wort.';
+}
+search.addEventListener('input',filter);
+document.getElementById('clear').addEventListener('click',()=>{search.value='';filter();search.focus()});
+filter();
+</script>
+</body>
+</html>
