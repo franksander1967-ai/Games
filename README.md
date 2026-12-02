@@ -10,6 +10,13 @@ Die vorhandenen Spiele werden vom Generator nur aufgelistet, nicht verändert.
 
 Manuell: `python3 scripts/build_catalog.py`; prüfen mit
 `python3 scripts/build_catalog.py --check` (keine Zusatzpakete nötig).
+Optional pro Spiel:
+- Vorschaubild in `vorschau/` mit demselben Namen wie das Spiel
+  (z. B. `vorschau/Echolot.webp`; `.webp`, `.png` oder `.jpg`, am besten 16:10).
+  Ohne Bild zeigt die Kachel die Anfangsbuchstaben.
+- Titel und Kurzbeschreibung in `scripts/catalog.json`.
+  Ohne Eintrag wird der `<title>` des Spiels verwendet.
+
 Layout und Suche werden in `index.html` außerhalb der GAMES-Markierungen bearbeitet.
 Der Inhalt zwischen den Markierungen wird automatisch ersetzt.
 
