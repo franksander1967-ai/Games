@@ -54,5 +54,9 @@
   "Tiefflug.html": {
     "title": "Tiefflug",
     "text": "Durch Gebirge, Meteorhagel und Höhlenstädte bis zur feindlichen Basis. Schieß Treibstofftanks ab, sonst geht dir der Sprit aus."
+  },
+  "Satzwerk.html": {
+    "title": "Satzwerk",
+    "text": "Fitness-App statt Spiel: Ein paar Fragen, und du bekommst deinen Trainingsplan. Sätze abhaken, Pausentimer, Cardio, Ernährung und Fortschritt."
   }
 }
