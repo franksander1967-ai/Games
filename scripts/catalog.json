@@ -58,5 +58,9 @@
   "Satzwerk.html": {
     "title": "Satzwerk",
     "text": "Fitness-App statt Spiel: Ein paar Fragen, und du bekommst deinen Trainingsplan. Sätze abhaken, Pausentimer, Cardio, Ernährung und Fortschritt."
+  },
+  "Trommelwerk.html": {
+    "title": "Trommelwerk",
+    "text": "Ein Drum-Synth mit 8 Spuren und 16-Schritt-Sequencer. Alle Klänge werden live erzeugt: dreh an den Knöpfen und bau deinen eigenen Beat."
   }
 }
