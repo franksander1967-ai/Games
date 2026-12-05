@@ -36,13 +36,14 @@ a{color:inherit}
 h1{margin:0 0 20px;font-size:clamp(52px,13vw,112px);line-height:.9;font-weight:850;font-stretch:125%;letter-spacing:-.025em;text-shadow:var(--emboss)}
 .intro p{margin:0;max-width:34em;color:var(--ink-soft);font-size:clamp(17px,1.6vw,19px)}
 
+.search{position:relative}
 .search label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
-.search input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--case-sunk);border:1px solid var(--edge);border-radius:10px;padding:13px 15px;box-shadow:inset 0 2px 3px rgb(0 0 0 / .12)}
+.search input{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--case-sunk);border:1px solid var(--edge);border-radius:10px;padding:12px 16px;box-shadow:inset 0 2px 3px rgb(0 0 0 / .12)}
 .search input::placeholder{color:var(--ink-soft);opacity:.85}
 .search input:focus-visible{outline-offset:2px}
-.status{margin:8px 0 0;font-size:14px;color:var(--ink-soft);min-height:1.5em}
+.status{position:absolute;left:0;top:100%;margin:8px 0 0;font-size:14px;color:var(--ink-soft);min-height:1.5em}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:52px 32px;padding-bottom:clamp(56px,8vw,96px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:48px 32px;padding-bottom:clamp(56px,8vw,96px)}
 .game{display:block;text-decoration:none;border-radius:16px}
 .game:focus-visible{outline-offset:8px}
 .bezel{display:block;position:relative;background:var(--bezel);border-radius:14px;padding:10px 10px 24px;box-shadow:inset 0 1px 0 rgb(255 255 255 / .07),0 1px 0 rgb(255 255 255 / .35),0 10px 24px -14px rgb(0 0 0 / .55)}
@@ -51,16 +52,16 @@ h1{margin:0 0 20px;font-size:clamp(52px,13vw,112px);line-height:.9;font-weight:8
 .screen.blank{display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,hsl(var(--hue) 60% 32%),hsl(var(--hue) 40% 10%) 70%)}
 @media (hover:hover){.screen img,.screen.blank{filter:brightness(.76) saturate(.82);transition:filter .22s ease-out}}
 .screen.blank span{font-size:64px;font-weight:900;font-stretch:125%;color:hsl(var(--hue) 80% 82%)}
-.led{position:absolute;right:16px;bottom:9px;width:7px;height:7px;border-radius:50%;background:#3b3f45;transition:background-color .22s,box-shadow .22s}
+.led{position:absolute;right:16px;bottom:9px;width:8px;height:8px;border-radius:50%;background:#3b3f45;transition:background-color .22s,box-shadow .22s}
 .game:hover .screen img,.game:focus-visible .screen img,.game:hover .screen.blank,.game:focus-visible .screen.blank{filter:none}
-.game:hover .led,.game:focus-visible .led{background:var(--led);box-shadow:0 0 6px 1px var(--led)}
-.game h3{margin:18px 0 6px;font-size:22px;line-height:1.15;font-weight:700;font-stretch:112%;letter-spacing:-.01em;overflow-wrap:anywhere}
+.game:hover .led,.game:focus-visible .led{background:var(--led);box-shadow:0 0 4px var(--led)}
+.game h3{margin:16px 0 8px;font-size:22px;line-height:1.15;font-weight:600;font-stretch:112%;letter-spacing:-.01em;overflow-wrap:anywhere}
 .game p{margin:0;color:var(--ink-soft);font-size:16px;line-height:1.5}
 .game:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 
 .empty{padding:8px 0 96px;max-width:34em}
 .empty p{margin:0 0 16px;font-size:19px}
-.empty button{font:inherit;font-weight:600;font-size:16px;color:var(--ink);background:var(--case-raised);border:1px solid var(--edge);border-radius:10px;padding:11px 18px;cursor:pointer;box-shadow:0 1px 0 rgb(255 255 255 / .35)}
+.empty button{font:inherit;font-weight:600;font-size:16px;color:var(--ink);background:var(--case-raised);border:1px solid var(--edge);border-radius:10px;padding:12px 20px;cursor:pointer;box-shadow:0 1px 0 rgb(255 255 255 / .35)}
 .empty button:active{background:var(--case-sunk)}
 
 footer{border-top:1px solid var(--edge)}
@@ -108,8 +109,6 @@ footer a{color:var(--ink);text-underline-offset:3px}
 <a class="game" href="Spacefighter.html"><span class="bezel" aria-hidden="true"><span class="screen"><img src="vorschau/Spacefighter.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="led"></span></span><h3>Spacefighter</h3><p>Vektorgrafik-Kampf im All bis zum Graben des Zerstörers. Zielen mit Maus oder Finger.</p></a>
 <a class="game" href="Tiefflug.html"><span class="bezel" aria-hidden="true"><span class="screen"><img src="vorschau/Tiefflug.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="led"></span></span><h3>Tiefflug</h3><p>Durch Gebirge, Meteorhagel und Höhlenstädte bis zur feindlichen Basis. Schieß Treibstofftanks ab, sonst geht dir der Sprit aus.</p></a>
 <a class="game" href="Trommelwerk.html"><span class="bezel" aria-hidden="true"><span class="screen"><img src="vorschau/Trommelwerk.webp" alt="" width="960" height="600" loading="lazy" decoding="async"></span><span class="led"></span></span><h3>Trommelwerk</h3><p>Ein Drum-Synth mit 8 Spuren und 16-Schritt-Sequencer. Alle Klänge werden live erzeugt: dreh an den Knöpfen und bau deinen eigenen Beat.</p></a>
-<a class="game" href="Videos/quellen-sv-barkhausen/logo.html"><span class="bezel" aria-hidden="true"><span class="screen blank" style="--hue:197"><span>LO</span></span><span class="led"></span></span><h3>logo</h3></a>
-<a class="game" href="Videos/quellen-sv-barkhausen/video.html"><span class="bezel" aria-hidden="true"><span class="screen blank" style="--hue:244"><span>VI</span></span><span class="led"></span></span><h3>video</h3></a>
 <!-- GAMES:END -->
 </div>
 <div class="empty" id="empty" hidden>

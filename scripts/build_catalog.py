@@ -16,7 +16,7 @@ import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 START, END = '<!-- GAMES:START -->', '<!-- GAMES:END -->'
-SKIP = {'node_modules', 'scripts', '_site', 'vorschau'}
+SKIP = {'node_modules', 'scripts', '_site', 'vorschau', 'Videos'}
 PREVIEW_TYPES = ('.webp', '.png', '.jpg', '.jpeg')
 
 
